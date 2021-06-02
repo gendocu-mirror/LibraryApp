@@ -447,8 +447,11 @@ const _ = grpc.SupportPackageIsVersion6
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type BookServiceClient interface {
+	// ListBooks returns the list of all books available in the library without any pagination.
 	ListBooks(ctx context.Context, in *empty.Empty, opts ...grpc.CallOption) (*ListBookResponse, error)
+	// DeleteBook deletes the book from library. Warning! This action cannot be revert and doesn't require any confirmation.
 	DeleteBook(ctx context.Context, in *DeleteBookRequest, opts ...grpc.CallOption) (*Book, error)
+	// CreateBook creates a book in the library. We do not de-duplicate the requests as this is the tutorial API.
 	CreateBook(ctx context.Context, in *Book, opts ...grpc.CallOption) (*empty.Empty, error)
 }
 
@@ -489,8 +492,11 @@ func (c *bookServiceClient) CreateBook(ctx context.Context, in *Book, opts ...gr
 
 // BookServiceServer is the server API for BookService service.
 type BookServiceServer interface {
+	// ListBooks returns the list of all books available in the library without any pagination.
 	ListBooks(context.Context, *empty.Empty) (*ListBookResponse, error)
+	// DeleteBook deletes the book from library. Warning! This action cannot be revert and doesn't require any confirmation.
 	DeleteBook(context.Context, *DeleteBookRequest) (*Book, error)
+	// CreateBook creates a book in the library. We do not de-duplicate the requests as this is the tutorial API.
 	CreateBook(context.Context, *Book) (*empty.Empty, error)
 }
 
