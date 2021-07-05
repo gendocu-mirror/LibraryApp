@@ -25,6 +25,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// You can delete the books using multiple selectors
 type DeleteBookRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -94,17 +95,18 @@ type isDeleteBookRequest_Selector interface {
 }
 
 type DeleteBookRequest_Isbn struct {
-	Isbn string `protobuf:"bytes,1,opt,name=isbn,proto3,oneof"`
+	Isbn string `protobuf:"bytes,1,opt,name=isbn,proto3,oneof"` // ISBN, e.g. 978-3-16-148410-0
 }
 
 type DeleteBookRequest_Title struct {
-	Title string `protobuf:"bytes,2,opt,name=title,proto3,oneof"`
+	Title string `protobuf:"bytes,2,opt,name=title,proto3,oneof"` // Book title - exact match
 }
 
 func (*DeleteBookRequest_Isbn) isDeleteBookRequest_Selector() {}
 
 func (*DeleteBookRequest_Title) isDeleteBookRequest_Selector() {}
 
+// The response might be large. In real life, it would be useful to implement pagination.
 type ListBookResponse struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -152,14 +154,15 @@ func (x *ListBookResponse) GetBooks() []*Book {
 	return nil
 }
 
+// The simplified structure that represents a single book.
 type Book struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Isbn   string  `protobuf:"bytes,1,opt,name=isbn,proto3" json:"isbn,omitempty"`
+	Isbn   string  `protobuf:"bytes,1,opt,name=isbn,proto3" json:"isbn,omitempty"` // unique identifier e.g. 978-3-16-148410-0
 	Title  string  `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Author *Author `protobuf:"bytes,3,opt,name=author,proto3" json:"author,omitempty"`
+	Author *Author `protobuf:"bytes,3,opt,name=author,proto3" json:"author,omitempty"` // single author - multiple authors would be implemented by adding repeated modifiers here
 }
 
 func (x *Book) Reset() {
@@ -449,7 +452,7 @@ const _ = grpc.SupportPackageIsVersion6
 type BookServiceClient interface {
 	// ListBooks returns the list of all books available in the library without any pagination.
 	ListBooks(ctx context.Context, in *empty.Empty, opts ...grpc.CallOption) (*ListBookResponse, error)
-	// DeleteBook deletes the book from library. Warning! This action cannot be revert and doesn't require any confirmation.
+	// DeleteBook deletes the book from the library. Warning! This action cannot be revert and doesn't require any confirmation.
 	DeleteBook(ctx context.Context, in *DeleteBookRequest, opts ...grpc.CallOption) (*Book, error)
 	// CreateBook creates a book in the library. We do not de-duplicate the requests as this is the tutorial API.
 	CreateBook(ctx context.Context, in *Book, opts ...grpc.CallOption) (*empty.Empty, error)
@@ -494,7 +497,7 @@ func (c *bookServiceClient) CreateBook(ctx context.Context, in *Book, opts ...gr
 type BookServiceServer interface {
 	// ListBooks returns the list of all books available in the library without any pagination.
 	ListBooks(context.Context, *empty.Empty) (*ListBookResponse, error)
-	// DeleteBook deletes the book from library. Warning! This action cannot be revert and doesn't require any confirmation.
+	// DeleteBook deletes the book from the library. Warning! This action cannot be revert and doesn't require any confirmation.
 	DeleteBook(context.Context, *DeleteBookRequest) (*Book, error)
 	// CreateBook creates a book in the library. We do not de-duplicate the requests as this is the tutorial API.
 	CreateBook(context.Context, *Book) (*empty.Empty, error)
