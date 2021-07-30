@@ -6,6 +6,7 @@
 import * as jspb from "google-protobuf";
 import * as google_api_annotations_pb from "../../../../google/api/annotations_pb";
 import * as google_api_servicecontrol_v1_metric_value_pb from "../../../../google/api/servicecontrol/v1/metric_value_pb";
+import * as google_rpc_status_pb from "../../../../google/rpc/status_pb";
 import * as google_api_client_pb from "../../../../google/api/client_pb";
 
 export class AllocateQuotaRequest extends jspb.Message {
@@ -136,6 +137,11 @@ export class QuotaError extends jspb.Message {
   getDescription(): string;
   setDescription(value: string): void;
 
+  hasStatus(): boolean;
+  clearStatus(): void;
+  getStatus(): google_rpc_status_pb.Status | undefined;
+  setStatus(value?: google_rpc_status_pb.Status): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): QuotaError.AsObject;
   static toObject(includeInstance: boolean, msg: QuotaError): QuotaError.AsObject;
@@ -151,6 +157,7 @@ export namespace QuotaError {
     code: QuotaError.CodeMap[keyof QuotaError.CodeMap],
     subject: string,
     description: string,
+    status?: google_rpc_status_pb.Status.AsObject,
   }
 
   export interface CodeMap {

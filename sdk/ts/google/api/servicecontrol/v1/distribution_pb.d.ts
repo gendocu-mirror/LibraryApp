@@ -4,6 +4,7 @@
 // file: google/api/servicecontrol/v1/distribution.proto
 
 import * as jspb from "google-protobuf";
+import * as google_api_distribution_pb from "../../../../google/api/distribution_pb";
 
 export class Distribution extends jspb.Message {
   getCount(): number;
@@ -41,6 +42,11 @@ export class Distribution extends jspb.Message {
   getExplicitBuckets(): Distribution.ExplicitBuckets | undefined;
   setExplicitBuckets(value?: Distribution.ExplicitBuckets): void;
 
+  clearExemplarsList(): void;
+  getExemplarsList(): Array<google_api_distribution_pb.Distribution.Exemplar>;
+  setExemplarsList(value: Array<google_api_distribution_pb.Distribution.Exemplar>): void;
+  addExemplars(value?: google_api_distribution_pb.Distribution.Exemplar, index?: number): google_api_distribution_pb.Distribution.Exemplar;
+
   getBucketOptionCase(): Distribution.BucketOptionCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Distribution.AsObject;
@@ -63,6 +69,7 @@ export namespace Distribution {
     linearBuckets?: Distribution.LinearBuckets.AsObject,
     exponentialBuckets?: Distribution.ExponentialBuckets.AsObject,
     explicitBuckets?: Distribution.ExplicitBuckets.AsObject,
+    exemplarsList: Array<google_api_distribution_pb.Distribution.Exemplar.AsObject>,
   }
 
   export class LinearBuckets extends jspb.Message {

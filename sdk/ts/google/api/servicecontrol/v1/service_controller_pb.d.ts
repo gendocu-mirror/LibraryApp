@@ -5,11 +5,11 @@
 
 import * as jspb from "google-protobuf";
 import * as google_api_annotations_pb from "../../../../google/api/annotations_pb";
+import * as google_api_client_pb from "../../../../google/api/client_pb";
 import * as google_api_servicecontrol_v1_check_error_pb from "../../../../google/api/servicecontrol/v1/check_error_pb";
 import * as google_api_servicecontrol_v1_operation_pb from "../../../../google/api/servicecontrol/v1/operation_pb";
 import * as google_protobuf_timestamp_pb from "google-protobuf/google/protobuf/timestamp_pb";
 import * as google_rpc_status_pb from "../../../../google/rpc/status_pb";
-import * as google_api_client_pb from "../../../../google/api/client_pb";
 
 export class CheckRequest extends jspb.Message {
   getServiceName(): string;
