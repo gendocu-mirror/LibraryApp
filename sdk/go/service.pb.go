@@ -22,6 +22,8 @@ const (
 )
 
 // You can delete the books using multiple selectors
+// [Example]{selector: {isbn: "978-3-16-148410-0"}}
+// [Example]{selector: {title: "The Shining"}}
 type DeleteBookRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -91,7 +93,7 @@ type isDeleteBookRequest_Selector interface {
 }
 
 type DeleteBookRequest_Isbn struct {
-	Isbn string `protobuf:"bytes,1,opt,name=isbn,proto3,oneof"` // ISBN, e.g. 978-3-16-148410-0
+	Isbn string `protobuf:"bytes,1,opt,name=isbn,proto3,oneof"` // ISBN
 }
 
 type DeleteBookRequest_Title struct {
@@ -102,7 +104,7 @@ func (*DeleteBookRequest_Isbn) isDeleteBookRequest_Selector() {}
 
 func (*DeleteBookRequest_Title) isDeleteBookRequest_Selector() {}
 
-// The response might be large. In real life, it would be useful to implement pagination.
+// Returns all books available in the library. Keep in mind, that a response might be large.
 type ListBookResponse struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -151,13 +153,14 @@ func (x *ListBookResponse) GetBooks() []*Book {
 }
 
 // The simplified structure that represents a single book.
+// [Example]{isbn: "978-3-16-148410-0", title: "The Shining"}
 type Book struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Isbn   string  `protobuf:"bytes,1,opt,name=isbn,proto3" json:"isbn,omitempty"` // unique identifier e.g. 978-3-16-148410-0
-	Title  string  `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Isbn   string  `protobuf:"bytes,1,opt,name=isbn,proto3" json:"isbn,omitempty"`     // unique identifier
+	Title  string  `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`   // Book title - exact match
 	Author *Author `protobuf:"bytes,3,opt,name=author,proto3" json:"author,omitempty"` // single book author
 }
 
@@ -214,6 +217,7 @@ func (x *Book) GetAuthor() *Author {
 	return nil
 }
 
+// [Example]{first_name: "Stephen", last_name: "King"}
 type Author struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
