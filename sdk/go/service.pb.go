@@ -22,8 +22,8 @@ const (
 )
 
 // You can delete the books using multiple selectors
-// [Example]{selector: {isbn: "978-3-16-148410-0"}}
-// [Example]{selector: {title: "The Shining"}}
+// [Example]{"selector": {"isbn": "978-3-16-148410-0"}}
+// [Example]{"selector": {"title": "The Shining"}}
 type DeleteBookRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -105,6 +105,10 @@ func (*DeleteBookRequest_Isbn) isDeleteBookRequest_Selector() {}
 func (*DeleteBookRequest_Title) isDeleteBookRequest_Selector() {}
 
 // Returns all books available in the library. Keep in mind, that a response might be large.
+// [Example] {"books": [
+//  {"isbn": "978-0-74-753274-3", "title": "Harry Potter and the Philosopher's Stone", "author": {"first_name": "J.K.", "last_name": "Rowling"}},
+//  {"isbn": "978-0-54-501022-1", "title": "Harry Potter and the Deathly Hallows", "author": {"first_name": "J.K.", "last_name": "Rowling"}}
+// ]}
 type ListBookResponse struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -153,7 +157,7 @@ func (x *ListBookResponse) GetBooks() []*Book {
 }
 
 // The simplified structure that represents a single book.
-// [Example]{isbn: "978-3-16-148410-0", title: "The Shining"}
+// [Example]{"isbn": "978-3-16-148410-0", "title": "The Shining", "author": {"first_name": "Stephen", "last_name": "King"}}
 type Book struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -217,7 +221,7 @@ func (x *Book) GetAuthor() *Author {
 	return nil
 }
 
-// [Example]{first_name: "Stephen", last_name: "King"}
+// [Example]{"first_name": "Stephen", "last_name": "King"}
 type Author struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
