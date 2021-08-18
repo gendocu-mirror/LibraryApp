@@ -163,8 +163,8 @@ type Book struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Isbn   string  `protobuf:"bytes,1,opt,name=isbn,proto3" json:"isbn,omitempty"`     // unique identifier
-	Title  string  `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`   // Book title - exact match
+	Isbn   string  `protobuf:"bytes,1,opt,name=isbn,proto3" json:"isbn,omitempty"` // unique identifier
+	Title  string  `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
 	Author *Author `protobuf:"bytes,3,opt,name=author,proto3" json:"author,omitempty"` // single book author
 }
 
