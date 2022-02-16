@@ -4,17 +4,9 @@
 // file: google/api/servicemanagement/v1/resources.proto
 
 import * as jspb from "google-protobuf";
-import * as google_api_annotations_pb from "../../../../google/api/annotations_pb";
 import * as google_api_config_change_pb from "../../../../google/api/config_change_pb";
 import * as google_api_field_behavior_pb from "../../../../google/api/field_behavior_pb";
-import * as google_api_metric_pb from "../../../../google/api/metric_pb";
-import * as google_api_quota_pb from "../../../../google/api/quota_pb";
-import * as google_api_service_pb from "../../../../google/api/service_pb";
-import * as google_longrunning_operations_pb from "../../../../google/longrunning/operations_pb";
-import * as google_protobuf_any_pb from "google-protobuf/google/protobuf/any_pb";
-import * as google_protobuf_field_mask_pb from "google-protobuf/google/protobuf/field_mask_pb";
 import * as google_protobuf_timestamp_pb from "google-protobuf/google/protobuf/timestamp_pb";
-import * as google_rpc_status_pb from "../../../../google/rpc/status_pb";
 
 export class ManagedService extends jspb.Message {
   getServiceName(): string;
