@@ -9,7 +9,7 @@ using grpc = global::Grpc.Core;
 
 namespace Gendocu.Example.LibraryApp {
   /// <summary>
-  /// BookService is a simple service that enables listing, creating, or removing the book.
+  /// BookService is a simple service that enables listing, creating, or removing a book.
   /// </summary>
   public static partial class BookService
   {

@@ -4,7 +4,7 @@ from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
 from . import service_pb2 as service__pb2
 
 class BookServiceStub(object):
-    """BookService is a simple service that enables listing, creating, or removing the book.
+    """BookService is a simple service that enables listing, creating, or removing a book.
     """
 
     def __init__(self, channel):
@@ -18,7 +18,7 @@ class BookServiceStub(object):
         self.CreateBook = channel.unary_unary('/gendocu.example.library_app.BookService/CreateBook', request_serializer=service__pb2.Book.SerializeToString, response_deserializer=service__pb2.Book.FromString)
 
 class BookServiceServicer(object):
-    """BookService is a simple service that enables listing, creating, or removing the book.
+    """BookService is a simple service that enables listing, creating, or removing a book.
     """
 
     def ListBooks(self, request, context):
@@ -48,7 +48,7 @@ def add_BookServiceServicer_to_server(servicer, server):
     server.add_generic_rpc_handlers((generic_handler,))
 
 class BookService(object):
-    """BookService is a simple service that enables listing, creating, or removing the book.
+    """BookService is a simple service that enables listing, creating, or removing a book.
     """
 
     @staticmethod
