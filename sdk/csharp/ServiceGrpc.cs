@@ -92,7 +92,7 @@ namespace Gendocu.Example.LibraryApp {
     public abstract partial class BookServiceBase
     {
       /// <summary>
-      /// ListBooks returns the list of all books available in the library without any pagination.
+      /// ListBooks returns the list of books available in the library without any pagination.
       /// </summary>
       /// <param name="request">The request received from the client.</param>
       /// <param name="context">The context of the server-side call handler being invoked.</param>
@@ -104,7 +104,7 @@ namespace Gendocu.Example.LibraryApp {
       }
 
       /// <summary>
-      /// DeleteBook deletes the book from the library. Warning! This action cannot be revert and doesn't require any confirmation.
+      /// DeleteBook deletes the book from the library. Warning! This action cannot be reverted and doesn't require any confirmation.
       /// </summary>
       /// <param name="request">The request received from the client.</param>
       /// <param name="context">The context of the server-side call handler being invoked.</param>
@@ -157,7 +157,7 @@ namespace Gendocu.Example.LibraryApp {
       }
 
       /// <summary>
-      /// ListBooks returns the list of all books available in the library without any pagination.
+      /// ListBooks returns the list of books available in the library without any pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
@@ -170,7 +170,7 @@ namespace Gendocu.Example.LibraryApp {
         return ListBooks(request, new grpc::CallOptions(headers, deadline, cancellationToken));
       }
       /// <summary>
-      /// ListBooks returns the list of all books available in the library without any pagination.
+      /// ListBooks returns the list of books available in the library without any pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="options">The options for the call.</param>
@@ -181,7 +181,7 @@ namespace Gendocu.Example.LibraryApp {
         return CallInvoker.BlockingUnaryCall(__Method_ListBooks, null, options, request);
       }
       /// <summary>
-      /// ListBooks returns the list of all books available in the library without any pagination.
+      /// ListBooks returns the list of books available in the library without any pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
@@ -194,7 +194,7 @@ namespace Gendocu.Example.LibraryApp {
         return ListBooksAsync(request, new grpc::CallOptions(headers, deadline, cancellationToken));
       }
       /// <summary>
-      /// ListBooks returns the list of all books available in the library without any pagination.
+      /// ListBooks returns the list of books available in the library without any pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="options">The options for the call.</param>
@@ -205,7 +205,7 @@ namespace Gendocu.Example.LibraryApp {
         return CallInvoker.AsyncUnaryCall(__Method_ListBooks, null, options, request);
       }
       /// <summary>
-      /// DeleteBook deletes the book from the library. Warning! This action cannot be revert and doesn't require any confirmation.
+      /// DeleteBook deletes the book from the library. Warning! This action cannot be reverted and doesn't require any confirmation.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
@@ -218,7 +218,7 @@ namespace Gendocu.Example.LibraryApp {
         return DeleteBook(request, new grpc::CallOptions(headers, deadline, cancellationToken));
       }
       /// <summary>
-      /// DeleteBook deletes the book from the library. Warning! This action cannot be revert and doesn't require any confirmation.
+      /// DeleteBook deletes the book from the library. Warning! This action cannot be reverted and doesn't require any confirmation.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="options">The options for the call.</param>
@@ -229,7 +229,7 @@ namespace Gendocu.Example.LibraryApp {
         return CallInvoker.BlockingUnaryCall(__Method_DeleteBook, null, options, request);
       }
       /// <summary>
-      /// DeleteBook deletes the book from the library. Warning! This action cannot be revert and doesn't require any confirmation.
+      /// DeleteBook deletes the book from the library. Warning! This action cannot be reverted and doesn't require any confirmation.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
@@ -242,7 +242,7 @@ namespace Gendocu.Example.LibraryApp {
         return DeleteBookAsync(request, new grpc::CallOptions(headers, deadline, cancellationToken));
       }
       /// <summary>
-      /// DeleteBook deletes the book from the library. Warning! This action cannot be revert and doesn't require any confirmation.
+      /// DeleteBook deletes the book from the library. Warning! This action cannot be reverted and doesn't require any confirmation.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="options">The options for the call.</param>

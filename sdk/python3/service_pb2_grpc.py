@@ -22,14 +22,14 @@ class BookServiceServicer(object):
     """
 
     def ListBooks(self, request, context):
-        """ListBooks returns the list of all books available in the library without any pagination.
+        """ListBooks returns the list of books available in the library without any pagination.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
     def DeleteBook(self, request, context):
-        """DeleteBook deletes the book from the library. Warning! This action cannot be revert and doesn't require any confirmation.
+        """DeleteBook deletes the book from the library. Warning! This action cannot be reverted and doesn't require any confirmation.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
