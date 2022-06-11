@@ -15,7 +15,7 @@
 
 var jspb = require('google-protobuf');
 var goog = jspb;
-var global = Function('return this')();
+var global = (function() { return this || window || global || self; }).call(null);
 
 var google_api_auth_pb = require('../../google/api/auth_pb.js');
 goog.object.extend(proto, google_api_auth_pb);
