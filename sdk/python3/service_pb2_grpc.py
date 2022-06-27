@@ -5,6 +5,7 @@ from . import service_pb2 as service__pb2
 
 class BookServiceStub(object):
     """BookService is a simple service that enables listing, creating, or removing a book.
+    This service exposes gRPC, gRPC-Web and REST API (all generated from a protobuf file).
     """
 
     def __init__(self, channel):
@@ -19,6 +20,7 @@ class BookServiceStub(object):
 
 class BookServiceServicer(object):
     """BookService is a simple service that enables listing, creating, or removing a book.
+    This service exposes gRPC, gRPC-Web and REST API (all generated from a protobuf file).
     """
 
     def ListBooks(self, request, context):
@@ -49,6 +51,7 @@ def add_BookServiceServicer_to_server(servicer, server):
 
 class BookService(object):
     """BookService is a simple service that enables listing, creating, or removing a book.
+    This service exposes gRPC, gRPC-Web and REST API (all generated from a protobuf file).
     """
 
     @staticmethod
