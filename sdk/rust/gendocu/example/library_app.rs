@@ -2,6 +2,7 @@
 /// You can delete a book using multiple selectors
 /// \[Example\]{"selector": {"isbn": "978-3-16-148410-0"}}
 /// \[Example\]{"selector": {"title": "The Shining"}}
+#[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DeleteBookRequest {
     #[prost(oneof="delete_book_request::Selector", tags="1, 2")]
@@ -9,7 +10,8 @@ pub struct DeleteBookRequest {
 }
 /// Nested message and enum types in `DeleteBookRequest`.
 pub mod delete_book_request {
-    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    #[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Selector {
         /// ISBN
         #[prost(string, tag="1")]
@@ -24,6 +26,7 @@ pub mod delete_book_request {
 ///   {"isbn": "978-0-74-753274-3", "title": "Harry Potter and the Philosopher's Stone", "author": {"first_name": "J.K.", "last_name": "Rowling"}},
 ///   {"isbn": "978-0-54-501022-1", "title": "Harry Potter and the Deathly Hallows", "author": {"first_name": "J.K.", "last_name": "Rowling"}}
 /// ]}
+#[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ListBookResponse {
     #[prost(message, repeated, tag="1")]
@@ -31,6 +34,7 @@ pub struct ListBookResponse {
 }
 /// The simplified structure represents a single book.
 /// \[Example\]{"isbn": "978-3-16-148410-0", "title": "The Shining", "author": {"first_name": "Stephen", "last_name": "King"}}
+#[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Book {
     /// unique identifier
@@ -43,6 +47,7 @@ pub struct Book {
     pub author: ::core::option::Option<Author>,
 }
 /// \[Example\]{"first_name": "Stephen", "last_name": "King"}
+#[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Author {
     #[prost(string, tag="1")]

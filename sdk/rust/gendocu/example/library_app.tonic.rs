@@ -131,7 +131,7 @@ pub mod book_service_client {
 pub mod book_service_server {
     #![allow(unused_variables, dead_code, missing_docs, clippy::let_unit_value)]
     use tonic::codegen::*;
-    ///Generated trait containing gRPC methods that should be implemented for use with BookServiceServer.
+    /// Generated trait containing gRPC methods that should be implemented for use with BookServiceServer.
     #[async_trait]
     pub trait BookService: Send + Sync + 'static {
         async fn list_books(
